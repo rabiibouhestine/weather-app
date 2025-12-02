@@ -158,16 +158,18 @@
 }
 
 @layer utilities {
-  .bg-today-large {
-    background-image: var(--bg-today-large);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-  }
-  .bg-today-small {
+  .bg-today {
     background-image: var(--bg-today-small);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
+  }
+  @media (min-width: 768px) {
+    .bg-today {
+      background-image: var(--bg-today-large);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
   }
 }

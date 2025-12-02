@@ -90,7 +90,7 @@ export default function Home() {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-8 gap-y-8">
         <div className="col-span-2 flex flex-col gap-8">
-          <div className="rounded-3xl bg-today-large w-full flex flex-col md:flex-row items-center justify-between px-8 py-20">
+          <div className="rounded-3xl bg-today w-full flex flex-col md:flex-row items-center justify-between px-8 py-20">
             <div className="flex flex-col text-center md:text-left">
               <span className="text-2xl font-semibold">Berlin, Germany</span>
               <span className="">Tuesday, Aug 5, 2025</span>

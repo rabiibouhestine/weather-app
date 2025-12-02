@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -10,8 +13,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Home() {
+  const [position, setPosition] = useState("bottom");
+
   return (
     <main className="min-h-screen max-w-7xl mx-auto px-8 py-10">
       <div className="flex items-center justify-between">
@@ -22,14 +36,31 @@ export default function Home() {
           height={40}
           className=""
         />
-        <Button variant="outline">Button</Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline">Open</Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56">
+            <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuRadioGroup
+              value={position}
+              onValueChange={setPosition}
+            >
+              <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="bottom">
+                Bottom
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="right">Right</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <h1 className="my-10 text-center text-5xl font-extrabold">
         How&apos;s the sky looking today?
       </h1>
-      <div className="my-14 mx-auto max-w-xl flex items-center justify-center gap-4">
-        <Input type="email" placeholder="Email" />
-        <Button variant="outline">Button</Button>
+      <div className="my-14 mx-auto max-w-lg flex justify-center">
+        <Input type="email" placeholder="Search for a place..." />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-8 gap-y-8">
         <div className="col-span-2 flex flex-col gap-8">
@@ -97,7 +128,7 @@ export default function Home() {
             <h2 className="font-bold">Hourly forecast</h2>
             <Select defaultValue="tuesday">
               <SelectTrigger className="w-30">
-                <SelectValue placeholder="Select a fruit" />
+                <SelectValue placeholder="Select a day" />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>

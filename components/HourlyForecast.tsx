@@ -28,7 +28,7 @@ export default function HourlyForecast() {
           </SelectContent>
         </Select>
       </div>
-      <div className="flex flex-col gap-3 h-140 overflow-y-auto">
+      <div className="flex flex-col gap-3 h-130 overflow-y-auto">
         {Array.from({ length: 24 }).map((_, i) => (
           <div
             key={i}

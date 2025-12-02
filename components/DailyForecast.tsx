@@ -8,7 +8,7 @@ export default function DailyForecast() {
         {Array.from({ length: 7 }).map((_, i) => (
           <div
             key={i}
-            className="bg-neutral-800 rounded-2xl border border-neutral-700 p-4 flex flex-col items-center text-center gap-4"
+            className="bg-neutral-800 rounded-2xl border border-neutral-700 p-4 flex flex-col items-center text-center"
           >
             <span>Tue</span>
             <Image

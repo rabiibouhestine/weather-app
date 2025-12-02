@@ -103,7 +103,7 @@ export default function Home() {
                 height={140}
                 className=""
               />
-              <span className="text-8xl font-bold">20°</span>
+              <span className="text-6xl md:text-8xl font-bold">20°</span>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">

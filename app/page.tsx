@@ -10,13 +10,10 @@ import { getWeather } from "@/lib/openmeteo";
 export default async function Home() {
   const weather = await getWeather(36.7545, 10.2217);
 
-  console.log(weather);
-
-  const result = Array.from({ length: 7 }, (_, i) => ({
-    max: weather.daily.temperature_2m_max?.[i] ?? null,
-    min: weather.daily.temperature_2m_min?.[i] ?? null,
-    time: weather.daily.time[i],
-    code: weather.daily.weather_code?.[i] ?? null,
+  const result = Array.from({ length: 23 }, (_, i) => ({
+    temperature: weather.hourly.temperature_2m?.[i],
+    time: weather.hourly.time[i],
+    code: weather.hourly.weather_code?.[i],
   }));
 
   console.log(result);
@@ -41,7 +38,12 @@ export default async function Home() {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-8 gap-y-8">
         <div className="col-span-2 flex flex-col gap-8">
-          <Today />
+          <Today
+            location="Berlin, Germany"
+            temperature={weather.current.temperature_2m}
+            date={weather.current.time}
+            code={weather.current.weather_code}
+          />
           <Stats
             apparent={weather.current.apparent_temperature}
             humidity={weather.current.relative_humidity_2m}
@@ -50,7 +52,7 @@ export default async function Home() {
           />
           <DailyForecast data={weather.daily} />
         </div>
-        <HourlyForecast />
+        <HourlyForecast data={weather.hourly} />
       </div>
     </main>
   );

@@ -1,48 +1,46 @@
 import Image from "next/image";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { weatherCodeToImg } from "@/lib/utils";
 
-export default function HourlyForecast() {
+type HourlyForecastProps = {
+  data: {
+    time: Date[];
+    temperature_2m: Float32Array<ArrayBufferLike> | null;
+    weather_code: Float32Array<ArrayBufferLike> | null;
+  };
+};
+
+export default function HourlyForecast({ data }: HourlyForecastProps) {
+  const hours = Array.from({ length: 23 }, (_, i) => ({
+    temperature: data.temperature_2m?.[i] ?? null,
+    time: data.time[i],
+    code: data.weather_code?.[i] ?? null,
+  }));
+
   return (
     <div className="p-6 bg-neutral-800 rounded-3xl">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-bold">Hourly forecast</h2>
-        <Select defaultValue="tuesday">
-          <SelectTrigger className="w-30">
-            <SelectValue placeholder="Select a day" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectItem value="tuesday">Tuesday</SelectItem>
-              <SelectItem value="banana">Banana</SelectItem>
-              <SelectItem value="blueberry">Blueberry</SelectItem>
-              <SelectItem value="grapes">Grapes</SelectItem>
-              <SelectItem value="pineapple">Pineapple</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      </div>
+      <h2 className="font-bold mb-6">Hourly forecast</h2>
       <div className="flex flex-col gap-3 h-130 overflow-y-auto">
-        {Array.from({ length: 24 }).map((_, i) => (
+        {hours.map((hour, i) => (
           <div
             key={i}
             className="w-full rounded-lg bg-neutral-700 border border-neutral-600 p-3 flex items-center gap-3"
           >
             <Image
-              src="/assets/images/icon-sunny.webp"
+              src={weatherCodeToImg(hour.code)}
               alt="logo"
               width={40}
               height={40}
               className=""
             />
-            <span className="font-bold">3 PM</span>
-            <span className="ml-auto">20°</span>
+            <span className="font-bold">
+              {hour.time.toLocaleString("en-US", {
+                hour: "numeric",
+                hour12: true,
+              })}
+            </span>
+            <span className="ml-auto">
+              {hour.temperature ? Math.round(hour.temperature) : "-"}°
+            </span>
           </div>
         ))}
       </div>

@@ -49,7 +49,7 @@ export default async function Home(props: {
       <div className="my-14 mx-auto max-w-lg flex justify-center">
         <Search />
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-8 gap-y-8 h-166">
+      <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-8 gap-y-8 lg:h-166">
         <div className="col-span-2 flex flex-col gap-8">
           <Today
             location="Berlin, Germany"

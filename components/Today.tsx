@@ -22,7 +22,7 @@ export default function Today({
   });
 
   return (
-    <div className="rounded-3xl bg-today w-full flex flex-col md:flex-row items-center justify-between px-8 py-20">
+    <div className="rounded-3xl bg-today h-full w-full flex flex-col md:flex-row items-center justify-between px-8 py-20">
       <div className="flex flex-col text-center md:text-left">
         <span className="text-2xl font-semibold">{location}</span>
         <span className="">{date_formatted}</span>

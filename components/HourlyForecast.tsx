@@ -17,9 +17,9 @@ export default function HourlyForecast({ data }: HourlyForecastProps) {
   }));
 
   return (
-    <div className="p-6 bg-neutral-800 rounded-3xl">
+    <div className="p-6 bg-neutral-800 rounded-3xl h-full overflow-y-auto">
       <h2 className="font-bold mb-6">Hourly forecast</h2>
-      <div className="flex flex-col gap-3 h-130 overflow-y-auto">
+      <div className="flex flex-col gap-3">
         {hours.map((hour, i) => (
           <div
             key={i}

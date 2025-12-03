@@ -67,7 +67,7 @@ export default function Units() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
-        <DropdownMenuLabel>temperatureUnit</DropdownMenuLabel>
+        <DropdownMenuLabel>Temperature</DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={temperatureUnit}
           onValueChange={handletemperatureUnit}
@@ -80,13 +80,13 @@ export default function Units() {
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>windUnit Speed</DropdownMenuLabel>
+        <DropdownMenuLabel>Wind Speed</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={windUnit} onValueChange={handlewindUnit}>
           <DropdownMenuRadioItem value="kmh">kmh</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="mph">mph</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuLabel>precipitationUnit</DropdownMenuLabel>
+        <DropdownMenuLabel>Precipitation</DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={precipitationUnit}
           onValueChange={handleprecipitationUnit}

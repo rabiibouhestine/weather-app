@@ -30,10 +30,9 @@ export default function Today({
       <div className="flex items-center">
         <Image
           src={weatherCodeToImg(code)}
-          alt="logo"
+          alt="weather icon"
           width={140}
           height={140}
-          className=""
         />
         <span className="text-6xl md:text-8xl font-bold">
           {Math.round(temperature)}°

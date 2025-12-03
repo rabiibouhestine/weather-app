@@ -119,7 +119,7 @@ export default function Search() {
               <Image
                 className="w-10 rounded-sm"
                 src={`https://open-meteo.com/images/country-flags/${place.country_code.toLowerCase()}.svg`}
-                alt={place.country}
+                alt={place.country ?? "flag"}
                 width={90}
                 height={128}
               />

@@ -27,10 +27,9 @@ export default function HourlyForecast({ data }: HourlyForecastProps) {
           >
             <Image
               src={weatherCodeToImg(hour.code)}
-              alt="logo"
+              alt="weather icon"
               width={40}
               height={40}
-              className=""
             />
             <span className="font-bold">
               {hour.time.toLocaleString("en-US", {

@@ -1,6 +1,20 @@
 import { fetchWeatherApi } from "openmeteo";
 
-export async function getWeather(lat: number, long: number) {
+type getWeatherParams = {
+  lat: number;
+  long: number;
+  wind_speed_unit?: string;
+  temperature_unit?: string;
+  precipitation_unit?: string;
+};
+
+export async function getWeather({
+  lat,
+  long,
+  wind_speed_unit = "kmh",
+  temperature_unit = "celsius",
+  precipitation_unit = "mm",
+}: getWeatherParams) {
   const params = {
     latitude: lat,
     longitude: long,
@@ -14,6 +28,9 @@ export async function getWeather(lat: number, long: number) {
       "wind_speed_10m",
       "weather_code",
     ],
+    wind_speed_unit: wind_speed_unit,
+    temperature_unit: temperature_unit,
+    precipitation_unit: precipitation_unit,
   };
   const url = "https://api.open-meteo.com/v1/forecast";
   const responses = await fetchWeatherApi(url, params);

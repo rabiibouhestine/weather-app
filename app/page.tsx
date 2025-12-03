@@ -7,8 +7,21 @@ import DailyForecast from "@/components/DailyForecast";
 import HourlyForecast from "@/components/HourlyForecast";
 import { getWeather } from "@/lib/openmeteo";
 
-export default async function Home() {
-  const weather = await getWeather(36.7545, 10.2217);
+export default async function Home(props: {
+  searchParams?: Promise<{
+    temperatureUnit?: string;
+    windUnit?: string;
+    precipitationUnit?: string;
+  }>;
+}) {
+  const params = await props.searchParams;
+  const weather = await getWeather({
+    lat: 36.7545,
+    long: 10.2217,
+    temperature_unit: params?.temperatureUnit,
+    wind_speed_unit: params?.windUnit,
+    precipitation_unit: params?.precipitationUnit,
+  });
 
   const result = Array.from({ length: 23 }, (_, i) => ({
     temperature: weather.hourly.temperature_2m?.[i],
